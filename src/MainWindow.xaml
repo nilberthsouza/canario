@@ -1,0 +1,239 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Canário" Width="580" Height="800" MinWidth="560" MinHeight="520"
+        Background="#FFF6D1" Foreground="#2A2200" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13.5"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Sun" Color="#FFD21E"/>
+    <SolidColorBrush x:Key="Deep" Color="#B98900"/>
+    <SolidColorBrush x:Key="Ink" Color="#2A2200"/>
+    <SolidColorBrush x:Key="Muted" Color="#7A6E46"/>
+    <SolidColorBrush x:Key="Field" Color="#FFF3C2"/>
+    <SolidColorBrush x:Key="Line" Color="#F1DF93"/>
+
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="16"/>
+      <Setter Property="Padding" Value="20,16"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style x:Key="Title" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style x:Key="Hint" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Margin" Value="0,3,0,0"/>
+    </Style>
+
+    <!-- Selectable pill, used for modes, profiles, levels and presets. -->
+    <Style x:Key="Chip" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,0,8,8"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="box" Background="{StaticResource Field}" BorderBrush="{StaticResource Line}" BorderThickness="1.5" CornerRadius="10" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Deep}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="box" Property="Background" Value="{StaticResource Sun}"/>
+                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Deep}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="box" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1.5" CornerRadius="10" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Deep}"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="box" Property="Background" Value="{StaticResource Field}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="box" Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- On/off switch -->
+    <Style TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="track" Width="46" Height="26" CornerRadius="13" Background="#E4DCBC" BorderThickness="1.5" BorderBrush="#E4DCBC">
+              <Ellipse x:Name="knob" Width="18" Height="18" Fill="White" HorizontalAlignment="Left" Margin="3,0"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="track" Property="Background" Value="{StaticResource Sun}"/>
+                <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Deep}"/>
+                <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="knob" Property="Fill" Value="{StaticResource Ink}"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="track" Property="BorderBrush" Value="{StaticResource Ink}"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="TrackPart" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RepeatButton">
+            <Border Background="Transparent" Width="24"><Border Width="6" CornerRadius="3" Background="{TemplateBinding Background}"/></Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <!-- Vertical equalizer slider -->
+    <Style TargetType="Slider">
+      <Setter Property="Orientation" Value="Vertical"/>
+      <Setter Property="Minimum" Value="-8"/>
+      <Setter Property="Maximum" Value="8"/>
+      <Setter Property="SmallChange" Value="0.5"/>
+      <Setter Property="LargeChange" Value="1"/>
+      <Setter Property="TickFrequency" Value="0.5"/>
+      <Setter Property="IsSnapToTickEnabled" Value="True"/>
+      <Setter Property="IsMoveToPointEnabled" Value="True"/>
+      <Setter Property="Height" Value="150"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Slider">
+            <Grid Width="24" Background="Transparent">
+              <Track x:Name="PART_Track">
+                <Track.DecreaseRepeatButton><RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource TrackPart}" Background="{StaticResource Sun}"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource TrackPart}" Background="#F1E9C8"/></Track.IncreaseRepeatButton>
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb"><Ellipse Width="20" Height="20" Fill="White" Stroke="{StaticResource Deep}" StrokeThickness="4"/></ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="MinWidth" Value="10"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track x:Name="PART_Track" IsDirectionReversed="True" Width="10">
+              <Track.Thumb>
+                <Thumb>
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb"><Border Background="#E3C75A" CornerRadius="3" Margin="2,0"/></ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{StaticResource Sun}" Padding="24,18">
+      <DockPanel>
+        <Border DockPanel.Dock="Right" Background="White" CornerRadius="12" Padding="14,8" VerticalAlignment="Center">
+          <TextBlock x:Name="Battery" FontSize="18" FontWeight="Bold" Text="--%"/>
+        </Border>
+        <StackPanel>
+          <TextBlock Text="Canário" FontSize="28" FontWeight="Bold"/>
+          <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+            <Ellipse x:Name="Dot" Width="9" Height="9" Fill="#8A7A30" Margin="0,1,8,0"/>
+            <TextBlock x:Name="Status" Text="Procurando o fone..."/>
+          </StackPanel>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="20,16,20,8">
+
+        <StackPanel x:Name="Controls">
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="Controle de ruído" Style="{StaticResource Title}" Margin="0,0,0,10"/>
+              <UniformGrid Columns="3">
+                <RadioButton x:Name="ModeCancel" GroupName="mode" Style="{StaticResource Chip}" Padding="6,12" Content="Cancelamento"/>
+                <RadioButton x:Name="ModeTransparency" GroupName="mode" Style="{StaticResource Chip}" Padding="6,12" Content="Transparência"/>
+                <RadioButton x:Name="ModeOff" GroupName="mode" Style="{StaticResource Chip}" Padding="6,12" Margin="0,0,0,8" Content="Desligado"/>
+              </UniformGrid>
+              <StackPanel x:Name="Profiles">
+                <TextBlock Text="Perfil do cancelamento" Style="{StaticResource Hint}" Margin="0,6,0,6"/>
+                <WrapPanel x:Name="ProfileRow"/>
+                <TextBlock x:Name="LevelLabel" Text="Intensidade" Style="{StaticResource Hint}" Margin="0,2,0,6"/>
+                <WrapPanel x:Name="LevelRow"/>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <DockPanel Margin="0,0,0,10">
+                <Button x:Name="SaveMine" DockPanel.Dock="Right" Content="Salvar como meu perfil"/>
+                <TextBlock Text="Equalizador" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+              </DockPanel>
+              <WrapPanel x:Name="Presets"/>
+              <UniformGrid x:Name="Bands" Rows="1" Margin="0,8,0,0"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <Border Style="{StaticResource Card}">
+          <DockPanel>
+            <CheckBox x:Name="Block" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+            <StackPanel Margin="0,0,14,0">
+              <TextBlock Text="Bloquear modo chamada" Style="{StaticResource Title}"/>
+              <TextBlock Style="{StaticResource Hint}" Text="Desativa o microfone do fone, para o OBS e outros programas não derrubarem a qualidade do som. Desligue se quiser usar o microfone do fone numa chamada."/>
+              <TextBlock x:Name="BlockState" Style="{StaticResource Hint}" FontWeight="SemiBold"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+          <DockPanel>
+            <CheckBox x:Name="Startup" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+            <StackPanel Margin="0,0,14,0">
+              <TextBlock Text="Iniciar com o Windows" Style="{StaticResource Title}"/>
+              <TextBlock Style="{StaticResource Hint}" Text="Abre direto na bandeja. Fechar esta janela mantém o programa lá."/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
