@@ -4,6 +4,11 @@ Controle do fone **QCY H3** no Windows 11: cancelamento de ruído, transparênci
 equalizador de 7 bandas, bateria e bloqueio do modo chamada. Fica na bandeja e não
 pede administrador.
 
+<p>
+  <img src="docs/controles.png" width="49%" alt="Controle de ruído e perfis de cancelamento">
+  <img src="docs/equalizador.png" width="49%" alt="Equalizador, bloqueio do modo chamada e inicialização">
+</p>
+
 ## Compilar e instalar
 
     .\build.ps1
